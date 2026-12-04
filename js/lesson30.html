@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>My Zoo</head>
+    <style>
+        body{
+            background-color: crimson;
+            font-size: bold;
+            padding: 40px;
+            text-align: left;
+        }
+        h1{
+            color: aqua;
+            font-family: Arial, sans-serif;
+        }
+        #zoo{
+            padding:12px;
+            border: 5px solid lightcoral;
+            margin: 28px;
+            width: 300px;
+            border-radius: 10px;
+            background-color: white;
+        }
+        .zone{
+            padding:12px;
+            border: 5px solid blue;
+            margin: 28px;
+            width: 300px;
+            border-radius: 10px;
+            background-color: brown;
+        }
+        button{
+            background-color: darkgoldenrod;
+            color: bisque;
+            padding: 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+    </style>
+    <body>
+        <h1>my zoo</h1>
+        <p>Welcome to my zoo where you learn about different animals!</p>
+        <div id="zoo">
+        <div class="zone">Zone 1: <span id="zone1"></span></div>
+        <div class="zone">Zone 2: <span id="zone2"></span></div>
+        <div class="zone">Zone 3: <span id="zone3"></span></div>
+        </div>
+        <br>
+        <button onclick="openZoo()">open the zoo</button>
+        <p id="zoo-status"></p>
+        <script>
+            function openZoo(){
+                document.getElementById("zone1").innerHTML = "Lion";
+                document.getElementById("zone2").innerHTML = "Elephant";
+                document.getElementById("zone3").innerHTML = "penguin";
+                document.getElementById("zoo").style.backgroundColor = "lightgreen";
+                document.getElementById("zoo-status").innerHTML = document.title + " is now open!";
+            }
+        </script>
+    </body>
+</html>
