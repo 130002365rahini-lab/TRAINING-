@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Digital Zoo Manager</title>
+
+  <style>
+    body {
+      font-family: 'Times New Roman';
+      background-color: crimson;
+      text-align: center;
+      color: whitesmoke;
+    }
+
+    h1 {
+      color: darkblue;
+    }
+
+    #zoo {
+      width: 420px;
+      border: 3px solid lightblue;
+      border-radius: 10px;
+      background-color: white;
+      margin: 10px auto;
+      padding: 15px;
+      color: black;
+    }
+
+    .zone {
+      border: 2px solid lightslategray;
+      border-radius: 12px;
+      margin: 10px;
+      padding: 8px;
+      background-color:white;
+      text-align: left;
+      color: black;
+    }
+
+    .animal {
+      font-weight: bold;
+      color: darkgoldenrod;
+    }
+
+    button {
+      background-color: darkgreen;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 17px 22px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #output {
+      width: 420px;
+      border: 2px dashed pink;
+      border-radius: 10px;
+      background-color:white;
+      margin: 10px auto;
+      padding: 12px;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>My Digital Zoo Manager</h1>
+
+  <p>
+    come with me to explore it!!
+  </p>
+
+  <div id="zoo">
+
+    <div class="zone" id="lionZone">
+      <h2>Tiger zone</h2>
+      <p>Animal: <span class="animal">Tiger</span></p>
+    </div>
+
+    <div class="zone" id="elephantZone">
+      <h2>Cheetah Zone</h2>
+      <p>Animal: <span class="animal">Cheetah</span></p>
+    </div>
+
+    <div class="zone" id="pandaZone">
+      <h2>Kangaroo Zone</h2>
+      <p>Animal: <span class="animal">Kangaroo</span></p>
+    </div>
+
+  </div>
+
+  <button onclick="viewZoo()">View Zoo</button>
+
+  <div id="output">
+    Thank for coming!!
+  </div>
+
+  <script>
+    function manageZoo() {
+      let zoo = document.getElementById("zoo");
+      let TigerZone = document.getElementById("TigerZone");
+      let Cheetah = document.getElementById("CheetahZone");
+      let Kangaroo = document.getElementById("KangarooZone");
+      let output = document.getElementById("output");
+
+      let parentNodeName = TigerZone.parentNode.id;
+
+      let firstChildZone = zoo.children[0].id;
+      let secondChildZone = zoo.children[1].id;
+      let nextSiblingZone = TigerZone.nextElementSibling.id;
+      let previousSiblingZone = KangarooZone.previousElementSibling.id;
+
+      let elementNodeType = TigerZone.nodeType;
+      let textNodeType = TigerZone.firstChild.nodeType;
+
+      TigerZone.style.backgroundColor = "magenta";
+      Cheetah.style.backgroundColor = "blue";
+      Kangaroo.style.backgroundColor = "green";
+
+      TigerZone.querySelector("h2").innerHTML = "Updated Tiger Zone";
+      CheetahZone.querySelector("h2").innerHTML = "Updated Cheetah Zone";
+      KangarooZone.querySelector("h2").innerHTML = "Updated Kangaroo Zone";
+
+      output.innerHTML =
+        "<strong>DOM Tree Information:</strong><br>" +
+        "Parent of Tiger Zone: " + parentNodeName + "<br>" +
+        "First child of Zoo: " + firstChildZone + "<br>" +
+        "Second child of Zoo: " + secondChildZone + "<br><br>" +
+
+        "<strong>Sibling Node Information:</strong><br>" +
+        "Next sibling of  TigerZone: " + nextSiblingZone + "<br>" +
+        "Previous sibling of  KangarooZone: " + previousSiblingZone + "<br><br>" +
+
+        "<strong>Types of Nodes:</strong><br>" +
+        "Tiger Zone element node type: " + elementNodeType + "<br>" +
+        "Tiger Zone first child text node type: " + textNodeType + "<br><br>" +
+
+        "<strong>visit again</strong><br>" +
+        "Thanks for spending your time with us";
+    }
+  </script>
+
+</body>
+</html>
