@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>my magic word lab</title>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+        <style>
+        body{
+            background-color: lightyellow;
+            border: black;
+            border-radius: 12px;
+        }
+        .h1{
+            color: darkorange;
+            font-weight: bold;
+        }
+        .box{
+            width: 400px;
+            border: 25px;
+            padding: 15px;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="container py-4">
+            <h1>my magic word lab</h1>
+            <p>come explore my word lab</p>
+            <div class="card md-4"><div class="card-body">
+                <h3 class="card-title">what type is it?</h3>
+                <button class="btn btn-warning" onclick="checkTypes()">Reveal type</button>
+                <div id="typeResult" class="box p-3 mt-3 rounded">press the button to reveal the type</div>
+            </div>
+            </div>
+            <div class="card md-4"><div class="card-body">
+                <h3 class="card-title">what type is it?</h3>
+                <input Id="numIn" class="form-control md-2" placeholder="type any number here">
+                <button class="btn btn-warning" onclick="toStr()">turn into text</button>
+                <button class="btn btn-warning" onclick="toNum()">turn into number</button>
+                <div id="convResult" class="box p-3 mt-3 rounded">type a number and press the button</div>
+            </div>
+            </div>
+        </div>
+        <script>
+            function checkTypes(){
+                document.getElementById("typeResult").innerText="score 42-type"+typeof 42;
+            }
+        </script>
+    </body>
+</html>
