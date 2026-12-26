@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>validation</title>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+        <style>
+        body{
+            background-color: aqua;
+            text-align: center;
+            padding: 25px;
+        }
+        .h1{
+            color: antiquewhite;
+            font-weight: bold;
+        }
+        .input{
+            padding: 15px;
+            margin: 10px;
+            border: 12px;
+            border-radius: 14px;
+            width: 400px;
+        }
+        .button{
+            background-color: blue;
+            color: bisque;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        </style>
+    </head>
+    <body>
+        <h1>Lucky draw</h1>
+        <p>fill in to witness your luck</p>
+        <input type="text" id="name" placeholder="your name" required>
+        <p id="msg-name"></p>
+        <input type="number" id="guess" placeholder="pick a number between 1 to 5" min="1" max="5" required>
+        <p id="msg-guess"></p>
+        <button onclick="checkForm()">try me!</button>
+        <p id="result"></p>
+        <p id="timer"></p>
+        <script>
+            var seconds=0;
+            setInterval(function() {
+            seconds = seconds + 1;
+            document.getElementById("timer").textContent=seconds;
+            }, 1000);
+
+            function checkForm(){
+                var name=document.getElementById("name").value;
+                var guess=document.getElementById("guess").value;
+                var ok=true;
+                if (name == "") {
+                document.getElementById("msg-name").textContent="please enter your name";
+                document.getElementById("msg-name").style.color="red";
+                ok=false;
+                }
+                else{
+                    document.getElementById("msg-name").textContent="great name!";
+                    document.getElementById("msg-name").style.color="green";
+                }
+            }
+            math.floor(math.random(1,5));
+        
+        </script>
+    </body>
+</html>
+        
